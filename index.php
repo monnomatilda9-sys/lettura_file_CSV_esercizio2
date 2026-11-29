@@ -5,23 +5,23 @@ $file = fopen('pokemon.csv', 'r');
 // Controllo di sicurezza per verificare che il file esista e sia stato aperto
 if ($file !== false) {
     
-    // Leggo la prima riga (intestazione) per saltarla, passando il separatore ','
+    // Leggo la prima riga (intestazione) per saltarla, usando la virgola ',' come separatore
     $intestazioni = fgetcsv($file, 0, ',');
     
     $data = [];
 
-    // 2. Ciclo di lettura riga per riga fino alla fine del file
-    while (($row = fgetcsv($file, 0, ';')) !== false) {
+    // 2. Ciclo di lettura riga per riga fino alla fine del file usando ','
+    while (($row = fgetcsv($file, 0, ',')) !== false) {
         
         // Controllo che la riga non sia vuota e abbia tutte e 13 le colonne
         if (count($row) >= 13) {
             
             // Inserisco i dati nell'array associativo convertendo ogni campo nel tipo opportuno
             $data[] = [
-                '#'          => (int) $row[0],            // Intero (o intval($row[0]))
+                '#'          => (int) $row[0],            // Intero
                 'Name'       => (string) $row[1],         // Stringa
                 'Type 1'     => (string) $row[2],         // Stringa
-                'Type 2'     => (string) $row[3],         // Stringa (può essere vuota)
+                'Type 2'     => (string) $row[3],         // Stringa
                 'Total'      => (int) $row[4],            // Intero
                 'HP'         => (int) $row[5],            // Intero
                 'Attack'     => (int) $row[6],            // Intero
@@ -30,7 +30,7 @@ if ($file !== false) {
                 'Sp. Def'    => (int) $row[9],            // Intero
                 'Speed'      => (int) $row[10],           // Intero
                 'Generation' => (int) $row[11],           // Intero
-                // Conversione in booleano tramite filter_var (converte "True"/"False" in true/false reali)
+                // Conversione in booleano reale (true/false)
                 'Legendary'  => filter_var($row[12], FILTER_VALIDATE_BOOLEAN)
             ];
         }
@@ -107,10 +107,8 @@ if ($file !== false) {
             <?php foreach ($data as $pokemon): ?>
                 <tr>
                     <td><?= $pokemon['#'] ?></td>
-                    <!-- htmlspecialchars evita problemi con caratteri speciali nei nomi -->
                     <td><?= htmlspecialchars($pokemon['Name']) ?></td>
                     <td><?= htmlspecialchars($pokemon['Type 1']) ?></td>
-                    <!-- Se Type 2 è vuoto stampo un trattino per pulizia visiva -->
                     <td><?= $pokemon['Type 2'] !== '' ? htmlspecialchars($pokemon['Type 2']) : '-' ?></td>
                     <td><strong><?= $pokemon['Total'] ?></strong></td>
                     <td><?= $pokemon['HP'] ?></td>
@@ -120,7 +118,6 @@ if ($file !== false) {
                     <td><?= $pokemon['Sp. Def'] ?></td>
                     <td><?= $pokemon['Speed'] ?></td>
                     <td><?= $pokemon['Generation'] ?></td>
-                    <!-- Essendo un booleano reale, uso l'operatore ternario per stamparlo in modo leggibile -->
                     <td><?= $pokemon['Legendary'] ? 'Sì' : 'No' ?></td>
                 </tr>
             <?php endforeach; ?>
