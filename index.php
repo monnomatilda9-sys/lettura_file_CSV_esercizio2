@@ -5,8 +5,8 @@ $file = fopen('pokemon.csv', 'r');
 // Controllo di sicurezza per verificare che il file esista e sia stato aperto
 if ($file !== false) {
     
-    // Leggo la prima riga (intestazione) per saltarla, passando il separatore ';'
-    $intestazioni = fgetcsv($file, 0, ';');
+    // Leggo la prima riga (intestazione) per saltarla, passando il separatore ','
+    $intestazioni = fgetcsv($file, 0, ',');
     
     $data = [];
 
